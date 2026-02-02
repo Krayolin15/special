@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+    <style>
+        /* CSS STYLES */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Indie Flower', cursive;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: #ffe6e6;
+        }
+
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: url('https://image.shutterstock.com/image-vector/seamless-pattern-pink-hearts-on-260nw-1049339363.jpg');
+            background-size: 300px;
+            opacity: 0.8;
+            animation: scrollBackground 20s linear infinite;
+        }
+
+        @keyframes scrollBackground {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            position: relative;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .input-group { margin: 20px 0; }
+
+        input {
+            width: 80%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #ffb6c1;
+            border-radius: 50px;
+            outline: none;
+            text-align: center;
+            font-family: 'Indie Flower', cursive;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.2);
+        }
+
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Indie Flower', cursive;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        button:hover {
+            background-color: #d63384;
+            transform: scale(1.05);
+        }
+
+        #letter-screen {
+            display: none;
+            text-align: center;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .letter-text {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .highlight-name {
+            color: #d63384;
+            font-weight: bold;
+            font-size: 1.6rem;
+        }
+
+        .heart-icon {
+            font-size: 3rem;
+            display: block;
+            margin: 10px 0 20px 0;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        #letter-screen::-webkit-scrollbar { width: 8px; }
+        #letter-screen::-webkit-scrollbar-thumb {
+            background-color: #ffb6c1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <div class="card">
+        <div id="login-screen">
+            <h1>Please Enter Your Name 🥺</h1>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Your name here..." autocomplete="off">
+            </div>
+            <button onclick="submitName()">Submit 💌</button>
+        </div>
+
+        <div id="letter-screen">
+            <div class="heart-icon">💖</div>
+            <div class="letter-text" id="poemContent"></div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- THIS IS THE LIST OF POEMS ---
+        // You can add more by copying a line, adding a comma, and pasting it.
+        // Use {name} where you want their name to appear.
+        const poems = [
+            `Hey <span class="highlight-name">{name}</span>...<br><br>
+            If beauty was time, you’d be eternity.<br>
+            If it was a color, you’d be the gold in a sunset.<br>
+            I look at you and I wonder,<br>
+            How does someone get to be so perfect?<br><br>
+            You are simply a masterpiece. ❤️`,
+
+            `To <span class="highlight-name">{name}</span>,<br><br>
+            They say stars are the brightest things in the universe.<br>
+            But they clearly haven't seen your eyes shine.<br>
+            You have this glow about you,<br>
+            That makes the whole world feel fine.<br><br>
+            You are truly gorgeous. ✨`,
+
+            `Dearest <span class="highlight-name">{name}</span>,<br><br>
+            I tried to find a word in the dictionary<br>
+            That describes how pretty you are.<br>
+            But "beautiful" isn't enough,<br>
+            And "stunning" doesn't go quite that far.<br><br>
+            You are in a league of your own. 🌹`,
+
+            `Hey <span class="highlight-name">{name}</span>...<br><br>
+            You have the kind of beauty that turns heads,<br>
+            But the kind of soul that turns hearts.<br>
+            From your smile to your style,<br>
+            You are a work of art in all parts.<br><br>
+            Never forget how amazing you look. 🦋`,
+
+            `Oh, <span class="highlight-name">{name}</span>...<br><br>
+            The way you walk, the way you speak,<br>
+            Makes my knees feel a little weak.<br>
+            You’re gorgeous in the morning light,<br>
+            And stunning in the middle of the night.<br><br>
+            Simply perfect, 24/7. 💖`
+        ];
+
+        function submitName() {
+            var name = document.getElementById('nameInput').value;
+            var music = document.getElementById('bgMusic');
+
+            if (name.trim() === "") {
+                alert("Please enter your name first! 🥺");
+                return;
+            }
+
+            // 1. Pick a random number between 0 and the number of poems
+            const randomIndex = Math.floor(Math.random() * poems.length);
+
+            // 2. Get the poem at that number
+            let selectedPoem = poems[randomIndex];
+
+            // 3. Replace the {name} placeholder with the actual user input
+            // We use .replace(/{name}/g, name) to replace ALL occurrences
+            selectedPoem = selectedPoem.replace(/{name}/g, name);
+
+            // 4. Put the text into the HTML
+            document.getElementById('poemContent').innerHTML = selectedPoem;
+
+            // 5. Switch screens and play music
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('letter-screen').style.display = 'block';
+
+            music.volume = 0.5;
+            music.play().catch(error => {
+                console.log("Audio play failed. User might need to interact first.");
+            });
+        }
+    </script>
+
+</body>
+</html>
